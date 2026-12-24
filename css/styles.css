@@ -182,13 +182,76 @@ ul{margin:0;padding:0;list-style:none}
 .form-status.ok{color:var(--green)}
 .form-status.error{color:#9B2C1F}
 
-/* Aparición */
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+/* Animación */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@keyframes heroZoom{from{scale:1.14}to{scale:1}}
+@keyframes lineGrow{from{width:0}to{width:34px}}
+body{animation:pageIn .5s ease both}
+.hero-img{animation:heroZoom 2.6s cubic-bezier(.2,.7,.2,1) both;will-change:scale,translate}
+.hero-copy > *{animation:fadeUp 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy > :nth-child(1){animation-delay:.2s}
+.hero-copy > :nth-child(2){animation-delay:.35s}
+.hero-copy > :nth-child(3){animation-delay:.5s}
+.hero-copy > :nth-child(4){animation-delay:.65s}
+.hero .eyebrow::before,.page-hero .eyebrow::before{animation:lineGrow .9s cubic-bezier(.2,.7,.2,1) .35s both}
+.page-hero .wrap > *{animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both}
+.page-hero .wrap > :nth-child(2){animation-delay:.12s}
+.page-hero .wrap > :nth-child(3){animation-delay:.24s}
+.page-hero .wrap > :nth-child(4){animation-delay:.36s}
+.strip li{animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.75s + var(--d,0s))}
+
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .95s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .reveal.in{opacity:1;transform:none}
+.js .rv-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.15s cubic-bezier(.7,0,.2,1);transition-delay:var(--d,0s)}
+.js .rv-img.in{clip-path:inset(0 0 0 0)}
+.js .rv-img img{transform:scale(1.2);transition:transform 1.7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv-img.in img{transform:scale(1)}
+.js .card:hover .card-img img,.js .shot:hover img,.js .mosaic figure:hover img,.js .svc-img:hover img,.js .statement-img:hover img{transform:scale(1.06);transition-duration:.9s;transition-delay:0s}
+.js svg.rv-line path{stroke-dasharray:360;stroke-dashoffset:360;transition:stroke-dashoffset 1.7s cubic-bezier(.6,0,.2,1) .15s}
+.js svg.rv-line.in path{stroke-dashoffset:0}
+.steps{position:relative;border-top:0}
+.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.24);transform-origin:left}
+.js .steps.rv-line::before{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.6,0,.2,1)}
+.js .steps.rv-line.in::before{transform:scaleX(1)}
+.shot.pop{animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.form-status.ok,.form-status.error{animation:fadeUp .45s ease both}
+
+.site-header{transition:box-shadow .35s ease,background-color .35s ease}
+.header-in{transition:height .35s ease}
+.site-header.scrolled{box-shadow:0 14px 34px -22px rgba(20,39,31,.45);background:rgba(255,255,255,.98)}
+.brand svg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.brand:hover svg{transform:translateY(-2px)}
+.btn{transition:background-color .25s,color .25s,border-color .25s,transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(20,39,31,.6)}
+.btn:active{transform:translateY(0);box-shadow:none}
+.card h3,.strip a,.site-footer li a,.info a{transition:color .3s ease}
+.card:hover h3{color:var(--green)}
+.card:hover .arrow::after{width:40px}
+.card .num{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.card:hover .num{transform:translateX(4px)}
+.checks li{transition:padding-left .35s cubic-bezier(.2,.7,.2,1)}
+.checks li:hover{padding-left:8px}
+.filter{transition:background-color .25s,color .25s,border-color .25s,transform .2s}
+.filter:active{transform:scale(.96)}
+.shot figcaption{transition:padding-bottom .4s cubic-bezier(.2,.7,.2,1)}
+.shot:hover figcaption{padding-bottom:20px}
+.field input,.field select,.field textarea{transition:border-color .25s,box-shadow .25s}
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 4px rgba(30,59,50,.1)}
+@media (min-width:901px){
+  .site-header.scrolled .header-in{height:66px}
+  .nav a:not(.btn){position:relative}
+  .nav a:not(.btn):hover,.nav a[aria-current="page"]{border-bottom-color:transparent}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .nav a:not(.btn):hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js .reveal{opacity:1;transform:none;transition:none}
-  .card-img img,.shot img{transition:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.js .rv-img,.js .rv-img img{opacity:1;transform:none;clip-path:none}
+  .js svg.rv-line path{stroke-dashoffset:0}
+  .js .steps.rv-line::before{transform:none}
+  .hero-img{scale:1;translate:none!important}
 }
 
 @media (max-width:980px){
@@ -207,8 +270,8 @@ ul{margin:0;padding:0;list-style:none}
   .nav-toggle span{width:20px;height:1.5px;background:var(--green);transition:transform .2s}
   .nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(4.25px) rotate(45deg)}
   .nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-4.25px) rotate(-45deg)}
-  .nav{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:4px 20px 24px;border-bottom:1px solid var(--line)}
-  .nav.open{display:flex}
+  .nav{display:flex;visibility:hidden;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s;position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:4px 20px 24px;border-bottom:1px solid var(--line)}
+  .nav.open{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition-delay:0s}
   .nav a:not(.btn){padding:17px 0;font-size:1.05rem;border-bottom:1px solid var(--line)}
   .nav .btn{margin-top:20px;min-height:52px}
   .section-head,.statement,.svc,.contact{grid-template-columns:minmax(0,1fr)}

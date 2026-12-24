@@ -11,7 +11,23 @@
     });
   }
 
-  var items = document.querySelectorAll('.reveal');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function addAll(sel, cls) {
+    document.querySelectorAll(sel).forEach(function (el) { el.classList.add(cls); });
+  }
+  addAll('.section-head > *, .cta h2, .cta p, .cta .actions, .shot, .info li, .form, .after-grid, .footer-grid > *, .checks li', 'reveal');
+  addAll('.card-img, .svc-img, .statement-img, .mosaic figure', 'rv-img');
+  addAll('.steps, .cta svg', 'rv-line');
+
+  document.querySelectorAll('.cards, .gallery').forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--d', ((i % 3) * 0.12) + 's'); });
+  });
+  document.querySelectorAll('.steps, .mosaic, .checks, .info, .footer-grid, .strip ul, .section-head').forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--d', (Math.min(i, 6) * 0.1) + 's'); });
+  });
+
+  var items = document.querySelectorAll('.reveal, .rv-img, .rv-line');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -26,14 +42,37 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+  var header = document.querySelector('.site-header');
+  var heroImg = document.querySelector('.hero-img');
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY || 0;
+    if (header) { header.classList.toggle('scrolled', y > 24); }
+    if (heroImg && !reduce) { heroImg.style.translate = '0 ' + Math.min(y * 0.18, 170) + 'px'; }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
   var filters = document.querySelectorAll('.filter');
   var shots = document.querySelectorAll('.shot');
   filters.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var cat = btn.getAttribute('data-filter');
       filters.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      var n = 0;
       shots.forEach(function (s) {
-        s.hidden = !(cat === 'todos' || s.getAttribute('data-cat') === cat);
+        var visible = cat === 'todos' || s.getAttribute('data-cat') === cat;
+        s.hidden = !visible;
+        if (visible) {
+          s.classList.remove('pop');
+          void s.offsetWidth;
+          s.style.setProperty('--d', ((n % 3) * 0.08) + 's');
+          s.classList.add('in', 'pop');
+          n += 1;
+        }
       });
     });
   });
